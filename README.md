@@ -1,27 +1,66 @@
-# Portfolio Portal - Personal Professional Index
+# React Portfolio
 
-A modern, type-safe React portfolio website detailing project engineering milestones, synced with a Supabase database backend.
+A one-page personal portfolio with an animated background.
 
-# Overview
-Most developer portfolios are static HTML files that are difficult to update and lack dynamic content structures. `Portfolio Portal` provides a dynamic, database-driven professional dashboard. Built with React, TypeScript, and Vite, it fetches project listings, academic milestones, and experience records from a Supabase PostgreSQL backend, displaying developer credentials dynamically.
+<!-- demo:start -->
+[![Watch the demo of React Portfolio](./demo-thumbnail.jpg)](https://drive.google.com/file/d/1wS1qn-3oTKUBAp4djAOcNhXsUSk5NkHk/view)
 
-# Core Engineering Highlights
-* **Supabase Integration**: Connects with Supabase database clients to query dynamic project records.
-* **Strict Type Safety**: Employs TypeScript across component interfaces, data structures, and database entities.
-* **Modular Tailwind Design**: Uses TailwindCSS for fluid layouts and consistent UI scaling.
+**[Watch the video on Google Drive](https://drive.google.com/file/d/1wS1qn-3oTKUBAp4djAOcNhXsUSk5NkHk/view)** (3:11, AI voice) · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
-# System Architecture
-* **Client Layer**: Responsive React component trees.
-* **Data Layer**: Supabase PostgreSQL database tables mapping projects and experiences.
+**Status:** Completed - live tested
+<!-- demo:end -->
 
-# Tech Stack & Engineering Rationale
-* **React + Vite** -> Fast compilation, low bundle size, and responsive rendering.
-* **TypeScript** -> Guarantees type stability for database records.
-* **Supabase** -> Dynamic content storage without hosting dedicated database servers.
+## The problem
 
-# Future Expansion
-* **Interactive Project Demos**: Embed live project simulators within card components.
-* **Analytics Tracker**: Log page visits and popular project views using Supabase edge functions.
+A PDF resume cannot show style or interaction. A small website can.
 
-# Developer Notes
-This portfolio was built to show a modern frontend codebase. Iterative development prioritized clean type definitions and modular Tailwind styling to ensure fast loading times and ease of maintenance.
+## What it does
+
+- Loading animation
+- Moving particle background
+- Sections for work and skills
+- Menu that follows the scroll
+
+## How it works
+
+```mermaid
+flowchart LR
+    n00["App<br/>Sections"]
+    n10["Navigation<br/>Follows the scroll"]
+    n11["Background<br/>Particles"]
+    n20["Content<br/>Work, skills, education"]
+    n30["Build<br/>Static files"]
+    n00 --> n10
+    n00 --> n11
+    n10 --> n20
+    n11 --> n20
+    n20 --> n30
+```
+
+## Components
+
+| Part | Where | What it does |
+|---|---|---|
+| App | `project/src/App.tsx` | Page and scroll logic |
+| Sections | `project/src/components` | Content |
+| Particles | `project/src/components/ParticleBackground.tsx` | Canvas animation |
+
+## Design decisions
+
+- Each section is its own component, so it is easy to change
+
+## Run it
+
+```
+cd project
+npm install
+npm run dev
+```
+
+## Built with
+
+React, TypeScript, Vite, Tailwind CSS
+
+## Known limits
+
+- The README mentions a Supabase database, but the code does not use one
